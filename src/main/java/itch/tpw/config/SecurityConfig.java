@@ -60,16 +60,15 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/constancias/folio/*").permitAll()
 
-                // TEMPORAL para pruebas locales sin token (descomentar reglas al volver a proteger):
-                // .requestMatchers(HttpMethod.POST, "/api/v1/constancias", "/api/v1/constancias/evento/*/lote")
-                //     .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
-                // .requestMatchers(HttpMethod.PUT, "/api/v1/constancias/evento/*/porcentaje")
-                //     .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
-                // .requestMatchers(HttpMethod.GET, "/api/v1/constancias/evento/**", "/api/v1/constancias/fechas")
-                //     .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
+                // Reglas por rol (seguridad activa)
+                .requestMatchers(HttpMethod.POST, "/api/v1/constancias", "/api/v1/constancias/evento/*/lote")
+                    .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
+                .requestMatchers(HttpMethod.PUT, "/api/v1/constancias/evento/*/porcentaje")
+                    .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
+                .requestMatchers(HttpMethod.GET, "/api/v1/constancias/evento/**", "/api/v1/constancias/fechas")
+                    .hasAnyRole("ORGANIZADOR", "ADMINISTRADOR")
 
-                .anyRequest().permitAll())
-                // .anyRequest().authenticated())
+                .anyRequest().authenticated())
             .addFilterBefore(new JwtAuthFilter(jwtService, validarSesion ? authClient : null),
                     UsernamePasswordAuthenticationFilter.class);
 

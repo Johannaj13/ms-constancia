@@ -73,7 +73,6 @@ public class ConstanciaController {
             @PathVariable Long estudianteId,
             @AuthenticationPrincipal UsuarioAutenticado yo,
             HttpServletRequest req) {
-        /* TEMPORAL: desactivado para pruebas sin token
         if (yo == null) {
             return error(HttpStatus.UNAUTHORIZED, "NO_AUTENTICADO", "Falta el token de autenticacion", req);
         }
@@ -81,7 +80,6 @@ public class ConstanciaController {
         if (!yo.esDuenoOAdmin(estudianteId) && !"ORGANIZADOR".equals(yo.rol())) {
             return error(HttpStatus.FORBIDDEN, "SIN_PERMISO", "Solo puedes ver tus propias constancias", req);
         }
-        */
         return ResponseEntity.ok(constanciaService.obtenerPorEstudiante(estudianteId));
     }
 
@@ -160,11 +158,9 @@ public class ConstanciaController {
             @AuthenticationPrincipal UsuarioAutenticado yo,
             HttpServletRequest req) throws Exception {
         try {
-            /* TEMPORAL: desactivado para pruebas sin token
             if (yo == null) {
                 return error(HttpStatus.UNAUTHORIZED, "NO_AUTENTICADO", "Falta el token de autenticacion", req);
             }
-            */
 
             Constancia constancia = constanciaService.obtenerConstanciaParaDescarga(folioUnico, yo, token);
             byte[] contenido = constanciaService.generarPdfDefinitiva(constancia, token);
